@@ -1,0 +1,113 @@
+<div class="row">
+    <div class="col-md-12" *ngIf="viewDetail">
+        <div class="card">
+            <div [ngBusy]="updateBusy">
+                <div class="card-header">
+                    <button class="btn btn-warning pull-left" (click)="viewList()"><i class="fa fa-arrow-left"></i>
+                    </button> &nbsp;&nbsp;
+                    <strong>Bus Detail</strong>
+                    <button class="btn btn-info pull-right" (click)="editValue()"><i class="fa fa-edit"></i></button>
+                </div>
+                <div class="card-block">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="row">
+                                <div class="form-group col-md-12">
+                                    <div class="row text-center">
+                                        <label class="form-control-label col-md-12">Bus Barcode</label>
+                                        <div class="col-md-12">
+                                            <img [src]="sanitizer.bypassSecurityTrustUrl('data:image/png;base64,' + bus.barcode)"
+                                                 class="img-fluid"
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row">
+                                <div class="form-group col-md-12">
+                                    <label class="form-control-label">Bus No</label>
+                                    <input type="text" class="form-control" autocomplete="off" readonly
+                                           [value]="bus.number"
+                                    >
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label class="form-control-label">Route No</label>
+                                    <input type="text" class="form-control" autocomplete="off" readonly
+                                           [value]="bus.routeNo"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12" *ngIf="updateDetail">
+        <div class="card">
+            <div [ngBusy]="updateBusy">
+                <div class="card-header">
+                    <button class="btn btn-warning pull-left" (click)="viewList()"><i class="fa fa-arrow-left"></i>
+                    </button> &nbsp;&nbsp;
+                    <strong>Bus Detail</strong>
+                    <button class="btn btn-danger pull-right" (click)="back()"><i class="fa fa-times"></i>
+                    </button>
+                </div>
+                <form [formGroup]="updateForm" (ngSubmit)="updateData()">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="form-group col-md-4 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('number').valid || updateErrors.number
+                                }"
+                            >
+                                <label class="form-control-label">Bus No</label>
+                                <input type="text" class="form-control" formControlName="number" min="0"
+                                       autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('number').hasError('required')">
+                                    Bus No is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.number">
+                                    {{ updateErrors.number[0] }}
+                                </em>
+                            </div>
+
+                            <div class="form-group col-md-4 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': updateErrors.busRouteId
+                                }"
+                            >
+                                <label class="form-control-label">Route No</label>
+                                <select formControlName="busRouteId" class="form-control">
+                                    <option value="">-- Select Route No--</option>
+                                    <option *ngFor="let route of routes" [value]="route.id">
+                                        {{ route.number }}
+                                    </option>
+                                </select>
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('busRouteId').hasError('required')">
+                                    Route No is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.busRouteId">
+                                    {{ updateErrors.busRouteId[0] }}
+                                </em>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-sm btn-primary" [disabled]="!updateForm.valid"><i
+                                class="fa fa-check"></i> Submit
+                        </button>
+                        <button type="button" class="btn btn-sm btn-danger" (click)="resetUpdateForm()">
+                            <i class="fa fa-refresh"></i> Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

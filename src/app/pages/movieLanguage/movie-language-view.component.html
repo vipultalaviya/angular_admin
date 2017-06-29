@@ -1,0 +1,65 @@
+<div class="row">
+    <div class="col-md-12" *ngIf="viewDetail">
+        <div class="card">
+            <div [ngBusy]="updateBusy">
+                <div class="card-header">
+                    <button class="btn btn-warning pull-left" (click)="viewList()"><i class="fa fa-arrow-left"></i></button> &nbsp;&nbsp;
+                    <strong>Detail</strong>
+                    <button class="btn btn-info pull-right" (click)="editValue()"><i class="fa fa-edit"></i></button>
+                </div>
+                <div class="card-block">
+                    <div class="row">
+                        <div class="form-group col-md-6 pull-left">
+                            <label class="form-control-label">Name</label>
+                            <input type="text" class="form-control" autocomplete="off" readonly [value]="language.name">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12" *ngIf="updateDetail">
+        <div class="card">
+            <div [ngBusy]="updateBusy">
+                <div class="card-header">
+                    <button class="btn btn-warning pull-left" (click)="viewList()"><i class="fa fa-arrow-left"></i></button> &nbsp;&nbsp;
+                    <strong>Detail</strong>
+                    <button class="btn btn-warning pull-right" (click)="back()"><i class="fa fa-arrow-left"></i>
+                    </button>
+                </div>
+                <form [formGroup]="updateForm" (ngSubmit)="updateData()">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="form-group col-md-6 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('name').valid || updateErrors.name
+                                }"
+                            >
+                                <label class="form-control-label">Name</label>
+                                <input type="text" class="form-control" formControlName="name"
+                                       autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('name').hasError('required')">
+                                    Name is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.name">
+                                    {{ updateErrors.name[0] }}
+                                </em>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-sm btn-primary" [disabled]="!updateForm.valid"><i
+                                class="fa fa-check"></i> Submit
+                        </button>
+                        <button type="button" class="btn btn-sm btn-danger" (click)="resetUpdateForm()">
+                            <i class="fa fa-refresh"></i> Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

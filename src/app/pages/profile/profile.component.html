@@ -1,0 +1,158 @@
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div [ngBusy]="updateProfileBusy">
+                <div class="card-header">
+                    <strong>Update Your Profile</strong>
+                </div>
+                <form [formGroup]="updateProfileForm" (ngSubmit)="updateProfile()">
+                    <div class="card-block">
+                        <div class="form-group"
+                             [ngClass]="{
+                            'has-danger': !updateProfileForm.get('firstName').valid || updateProfileErrors.firstName
+                         }"
+                        >
+                            <label class="form-control-label">Name</label>
+                            <input type="text" class="form-control" formControlName="firstName" autocomplete="off">
+                            <em class="form-control-feedback"
+                                *ngIf="updateProfileForm.get('firstName').hasError('required')">
+                                Name is required
+                            </em>
+                            <em class="form-control-feedback"
+                                *ngIf="updateProfileForm.get('firstName').hasError('pattern')">
+                                Name can only contain Alphabets
+                            </em>
+                            <em class="form-control-feedback" *ngIf="updateProfileErrors.firstName">
+                                {{ updateProfileErrors.firstName[0] }}
+                            </em>
+                        </div>
+                        <div class="form-group"
+                             [ngClass]="{
+                            'has-danger': !updateProfileForm.get('lastName').valid || updateProfileErrors.lastName
+                         }"
+                        >
+                            <label class="form-control-label">Name</label>
+                            <input type="text" class="form-control" formControlName="lastName" autocomplete="off">
+                            <em class="form-control-feedback"
+                                *ngIf="updateProfileForm.get('lastName').hasError('required')">
+                                Name is required
+                            </em>
+                            <em class="form-control-feedback"
+                                *ngIf="updateProfileForm.get('lastName').hasError('pattern')">
+                                Name can only contain Alphabets
+                            </em>
+                            <em class="form-control-feedback" *ngIf="updateProfileErrors.lastName">
+                                {{ updateProfileErrors.lastName[0] }}
+                            </em>
+                        </div>
+                        <div class="form-group"
+                             [ngClass]="{
+                                'has-danger': (!updateProfileForm.get('email').valid || updateProfileErrors.email)
+                             }"
+                        >
+                            <label class="form-control-label">Email</label>
+                            <input type="text" class="form-control" formControlName="email" autocomplete="off">
+                            <em class="form-control-feedback"
+                                *ngIf="updateProfileForm.get('email').hasError('required')">
+                                Email is required
+                            </em>
+                            <em class="form-control-feedback"
+                                *ngIf="updateProfileForm.get('email').hasError('pattern')">
+                                Email is invalid
+                            </em>
+                            <em class="form-control-feedback" *ngIf="updateProfileErrors.email">
+                                {{ updateProfileErrors.email[0] }}
+                            </em>
+                        </div>
+                        <div class="form-group"
+                             [ngClass]="{
+                        'has-danger': (!updateProfileForm.get('mobile').valid || updateProfileErrors.mobile)
+                     }"
+                        >
+                            <label class="form-control-label">Mobile</label>
+                            <input type="text" class="form-control" formControlName="mobile" autocomplete="off">
+                            <em class="form-control-feedback"
+                                *ngIf="updateProfileForm.get('mobile').hasError('required')">
+                                Mobile is required
+                            </em>
+                            <em class="form-control-feedback"
+                                *ngIf="updateProfileForm.get('mobile').hasError('pattern')">
+                                Please enter a valid mobile number
+                            </em>
+                            <em class="form-control-feedback" *ngIf="updateProfileErrors.mobile">
+                                {{ updateProfileForm.mobile[0] }}
+                            </em>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <!--<button type="submit" class="btn btn-sm btn-primary btn-ladda" movie-style="expand-right" [ladda]='isLoading' [disabled]="!updateProfileForm.valid">-->
+                        <!--<i class="fa fa-check"></i> Submit-->
+                        <!--</button>-->
+                        <button type="submit" class="btn btn-sm btn-primary" [disabled]="!updateProfileForm.valid"><i
+                                class="fa fa-check"></i> Submit
+                        </button>
+                        <button type="button" class="btn btn-sm btn-danger" (click)="resetUpdateProfileForm()">
+                            <i class="fa fa-refresh"></i> Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div [ngBusy]="changePasswordBusy">
+                <div class="card-header">
+                    <strong>Change Password</strong>
+                </div>
+                <form [formGroup]="changePasswordForm" (ngSubmit)="changePassword()">
+                    <div class="card-block">
+                        <div class="form-group"
+                             [ngClass]="{
+                        'has-danger': (changePasswordForm.get('oldPassword').hasError('required') || changePasswordErrors.oldPassword) && changePasswordForm.get('oldPassword').touched
+                     }"
+                        >
+                            <label class="form-control-label">Old Password</label>
+                            <input type="password" class="form-control" formControlName="oldPassword"
+                                   [ngClass]="{
+                            'form-control-danger': (changePasswordForm.get('oldPassword').hasError('required') || changePasswordErrors.oldPassword) && changePasswordForm.get('oldPassword').touched
+                        }"
+                            >
+                            <em class="form-control-feedback"
+                                *ngIf="changePasswordForm.get('oldPassword').hasError('required') && changePasswordForm.get('oldPassword').touched">
+                                Old Password is required
+                            </em>
+                            <em class="form-control-feedback" *ngIf="changePasswordErrors.oldPassword">
+                                {{ changePasswordErrors.oldPassword[0] }}
+                            </em>
+                        </div>
+                        <div class="form-group"
+                             [ngClass]="{
+                        'has-danger': (changePasswordForm.get('newPassword').hasError('required') || changePasswordErrors.newPassword) && changePasswordForm.get('newPassword').touched
+                     }"
+                        >
+                            <label class="form-control-label">New Password</label>
+                            <input type="password" class="form-control" formControlName="newPassword"
+                                   [ngClass]="{
+                            'form-control-danger': (changePasswordForm.get('newPassword').hasError('required') || changePasswordErrors.newPassword) && changePasswordForm.get('newPassword').touched
+                        }"
+                            >
+                            <em class="form-control-feedback"
+                                *ngIf="changePasswordForm.get('newPassword').hasError('required') && changePasswordForm.get('newPassword').touched">
+                                New Password is required
+                            </em>
+                            <em class="form-control-feedback" *ngIf="changePasswordErrors.newPassword">
+                                {{ changePasswordErrors.newPassword[0] }}
+                            </em>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-sm btn-primary" [disabled]="!changePasswordForm.valid"><i
+                                class="fa fa-dot-circle-o"></i> Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

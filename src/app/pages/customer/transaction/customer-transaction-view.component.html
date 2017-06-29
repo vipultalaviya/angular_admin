@@ -1,0 +1,93 @@
+<div class="row">
+    <div class="card col-md-12">
+        <div class="card-header">
+            <i class="fa fa-align-justify"></i> Customer Transactions
+        </div>
+        <div class="card-block col-md-12" [ngBusy]="busy">
+            <table class="table table-condensed">
+                <thead>
+                <tr>
+                    <th>Merchant Name</th>
+                    <th>Withdrawal</th>
+                    <th>Deposit</th>
+                    <th>Status</th>
+                    <th>Comment</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let transaction of transactions | paginate : { id: 'server', itemsPerPage: itemsPerPage, currentPage: currentPage, totalItems: total }; let i = index">
+                    <td>
+                        <div class="" *ngIf="transaction.orderType == 'topup' ">
+                            <span>Cash Added to Wallet</span>
+                            <footer>
+                                <span>orderId: {{ transaction.referenceId }}</span><br>
+                                <span>paymentId: {{transaction.paymentReference}}</span><br>
+                                <cite title="Source Title">On {{transaction.createdAt | date: 'd-MMM-y'}}</cite>
+                            </footer>
+                        </div>
+                        <div class="" *ngIf="transaction.orderType == 'transfer' && transaction.transferType == 2 ">
+                            <span>Cash Sent</span>
+                            <footer>
+                                <span>orderId: {{ transaction.referenceId }}</span><br>
+                                <span>Receiver: {{transaction.receiver}}</span><br>
+                                <cite title="Source Title">On {{transaction.createdAt | date: 'd-MMM-y'}}</cite>
+                            </footer>
+                        </div>
+                        <div class="" *ngIf="transaction.orderType == 'transfer' && transaction.transferType == 1 ">
+                            <span>Cash Received</span>
+                            <footer>
+                                <span>orderId: {{ transaction.referenceId }}</span><br>
+                                <span>sender: {{transaction.sender}}</span><br>
+                                <cite title="Source Title">On {{transaction.createdAt | date: 'd-MMM-y'}}</cite>
+                            </footer>
+                        </div>
+                        <div class="" *ngIf="transaction.orderType == 'electricityRecharge' && transaction.number != '' ">
+                            <span>Electricity Order</span>
+                            <footer>
+                                <span>orderId: {{ transaction.referenceId }}</span><br>
+                                <span>number: {{ transaction.number }}</span><br>
+                                <cite title="Source Title">On {{transaction.createdAt | date: 'd-MMM-y'}}</cite>
+                            </footer>
+                        </div>
+                        <div class="" *ngIf="transaction.orderType == 'mobileRecharge' && transaction.number != '' ">
+                            <span>Recharge Order</span>
+                            <footer>
+                                <span>orderId: {{ transaction.referenceId }}</span><br>
+                                <span>number: {{transaction.number}}</span><br>
+                                <cite title="Source Title">On {{transaction.createdAt | date: 'd-MMM-y'}}</cite>
+                            </footer>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="" *ngIf="transaction.orderType == 'transfer' && transaction.transferType == 2 ">{{
+                            transaction.amount }}
+                        </div>
+                        <div class="" *ngIf="transaction.orderType == 'transfer' && transaction.transferType == 1 ">-
+                        </div>
+                        <div class="" *ngIf="transaction.orderType == 'topup' ">-</div>
+                        <div class="" *ngIf="transaction.orderType == 'electricityRecharge' && transaction.number != '' ">-</div>
+                        <div class="" *ngIf="transaction.orderType == 'mobileRecharge' && transaction.number != '' ">-</div>
+                    </td>
+                    <td>
+                        <div class="" *ngIf="transaction.orderType == 'transfer' && transaction.transferType == 2 ">-
+                        </div>
+                        <div class="" *ngIf="transaction.orderType == 'topup' ">{{ transaction.amount }}</div>
+                        <div class="" *ngIf="transaction.orderType == 'transfer' && transaction.transferType == 1 ">{{
+                            transaction.amount }}
+                        </div>
+                        <div class="" *ngIf="transaction.orderType == 'electricityRecharge' && transaction.number != '' ">
+                            {{ transaction.amount }}
+                        </div>
+                        <div class="" *ngIf="transaction.orderType == 'mobileRecharge' && transaction.number != '' ">
+                            {{ transaction.amount }}
+                        </div>
+                    </td>
+                    <td>Success</td>
+                    <td>{{transaction.paymentReference}}</td>
+                </tr>
+                </tbody>
+            </table>
+            <pagination-controls (pageChange)="getTransactions($event)" id="server"></pagination-controls>
+        </div>
+    </div>
+</div>

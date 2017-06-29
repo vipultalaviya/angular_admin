@@ -1,0 +1,251 @@
+<div class="row">
+    <div class="col-md-12" *ngIf="detailForm">
+        <div class="card">
+            <div class="card-header">
+                <button class="btn btn-warning pull-left" (click)="viewList()"><i class="fa fa-arrow-left"></i></button> &nbsp;&nbsp;
+                <strong>Movie</strong>
+                <button class="btn btn-info pull-right" (click)="hideForm()"><i class="fa fa-edit"></i></button>
+            </div>
+            <div class="card-block">
+                <div class="row">
+                    <div class="form-group col-md-6">
+                        <label class="form-control-label">Cover </label>
+                        <div class="form-group">
+                            <img [src]="movie.cover" alt="">
+                        </div>
+                    </div>
+                    <div class="pull-right">
+                        <div class="form-group">
+                            <label class="form-control-label">Trailer </label>
+                            <div class="form-group">
+                                <iframe [src]="movie.secureTrailer" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group col-md-6">
+                        <label class="form-control-label">Name</label>
+                        <input type="text" class="form-control" readonly autocomplete="off" value="{{ movie.name}}">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label class="form-control-label">Movie Language</label>
+                        <input type="text" class="form-control" readonly autocomplete="off" value="{{ movie.language}}">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group col-md-6">
+                        <label class="form-control-label">Release</label>
+                        <input type="date" class="form-control" readonly autocomplete="off" value="{{ movie.release}}">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label class="form-control-label">Runtime</label>
+                        <input type="time" class="form-control" readonly autocomplete="off" value="{{ movie.runtime}}">
+                    </div>
+                </div>
+                <div class="row">
+                    <h6 class="col-sm-12 text-left">Genres : </h6><br>
+                    <div class="form-group col-md-3" *ngFor="let movieGenre of movieGenres">
+                        <div class="checkbox">
+                            <label [for]="movieGenre.name">
+                                <input type="checkbox" [id]="movieGenre.name"
+                                       [checked]="movie.genres.includes(movieGenre.id)"
+                                       (change)="changePermissions(movieGenre.id, event)"
+                                > {{ movieGenre.name }}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group col-md-12">
+                        <label class="form-control-label">Summary</label>
+                        <textarea class="form-control" readonly>{{ movie.summary }}</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Shows-->
+    <div class="col-md-12" *ngIf="movieShows">
+        <div class="card">
+            <div class="card-header">
+                <strong>Shows</strong>
+                <a class="btn btn-success pull-right" [routerLink]="['/movies/'+id+'/show/create']"><i
+                        class="fa fa-plus"></i></a>
+            </div>
+            <div class="card-block row" [ngBusy]="busy">
+                <div class="col-xs-12 col-sm-12">
+                    <table class="table table-bordered">
+                        <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Start Time</th>
+                            <th>Price</th>
+                            <th>Seats</th>
+                            <th>Dimension</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr *ngFor="let show of movie.shows; let s = index">
+                            <td>{{ s + 1 }}</td>
+                            <td>{{ show.startTime }}</td>
+                            <td>{{ show.price }}</td>
+                            <td>{{ show.seats }}</td>
+                            <td>{{ show.dimension }}D</td>
+                            <td>
+                                <a class="btn btn-success" [routerLink]="['/movieshows/'+ show.id +'/view']"><i
+                                        class="fa fa-eye"></i></a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p><br></p>
+    <div class="col-md-12" *ngIf="detailUpdateForm">
+        <div class="card">
+            <div [ngBusy]="updateBusy">
+                <div class="card-header">
+                    <button class="btn btn-warning pull-left" (click)="viewList()"><i class="fa fa-arrow-left"></i></button> &nbsp;&nbsp;
+                    <strong>Movie</strong>
+                    <button class="btn btn-warning pull-right" (click)="showForm()"><i class="fa fa-arrow-left"></i>
+                    </button>
+                </div>
+                <form [formGroup]="updateForm" (ngSubmit)="updateData()" method="post" enctype="multipart/form-data">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('name').valid || updateErrors.name
+                                }"
+                            >
+                                <label class="form-control-label">Name</label>
+                                <input type="text" class="form-control" formControlName="name" autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('name').hasError('required')">
+                                    Name is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.name">
+                                    {{ updateErrors.name[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('trailer').valid || updateErrors.trailer
+                                }"
+                            >
+                                <label class="form-control-label">Trailer</label>
+                                <input type="url" class="form-control" formControlName="trailer" autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('trailer').hasError('required')">
+                                    Trailer is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.trailer">
+                                    {{ updateErrors.trailer[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('movieLanguageId').valid || updateErrors.movieLanguageId
+                                }"
+                            >
+                                <label class="form-control-label">Select Movie Language</label>
+                                <select formControlName="movieLanguageId" class="form-control">
+                                    <option value="">-- Select Language--</option>
+                                    <option *ngFor="let movieLanguage of movieLanguages" [value]="movieLanguage.id">
+                                        {{movieLanguage.name}}
+                                    </option>
+                                </select>
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('movieLanguageId').hasError('required')">
+                                    Trailer is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.movieLanguageId">
+                                    {{ updateErrors.movieLanguageId[0] }}
+                                </em>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('release').valid || updateErrors.release
+                                }"
+                            >
+                                <label class="form-control-label">Release</label>
+                                <input type="date" class="form-control" formControlName="release" autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('release').hasError('required')">
+                                    Release is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.release">
+                                    {{ updateErrors.release[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('runtime').valid || updateErrors.runtime
+                                }"
+                            >
+                                <label class="form-control-label">Runtime</label>
+                                <input type="time" class="form-control" formControlName="runtime" autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('runtime').hasError('required')">
+                                    Runtime is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.runtime">
+                                    {{ updateErrors.runtime[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="form-control-label">Cover</label>
+                                <input type="file" formControlName="cover" accept=".jpg,.png,.jpeg,.gif"
+                                       (change)="fileEvent($event)">
+                                <a href="{{coverUrl}}" class="btn btn-sm btn-primary" target="_blank"><i
+                                        class="fa fa-eye"></i></a>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <h6 class="col-sm-12 text-left">Genres : </h6><br>
+                            <div class="form-group col-md-3" *ngFor="let movieGenre of movieGenres">
+                                <div class="checkbox">
+                                    <label [for]="movieGenre.name">
+                                        <input type="checkbox" [id]="movieGenre.name"
+                                               [checked]="movie.genres.includes(movieGenre.id)"
+                                               (change)="changePermissions(movieGenre.id, event)"
+                                        > {{ movieGenre.name }}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-12"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('summary').valid || updateErrors.summary
+                                }"
+                            >
+                                <label class="form-control-label">Summary</label>
+                                <textarea class="form-control" formControlName="summary"></textarea>
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('summary').hasError('required')">
+                                    Summary is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.summary">
+                                    {{ updateErrors.summary[0] }}
+                                </em>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-sm btn-primary" [disabled]="!updateForm.valid"><i
+                                class="fa fa-check"></i> Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

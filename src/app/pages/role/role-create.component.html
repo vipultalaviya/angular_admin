@@ -1,0 +1,75 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div [ngBusy]="roleCreateBusy">
+                <div class="card-header">
+                    <strong>Create Role</strong>
+                </div>
+                <form [formGroup]="roleCreateForm" (ngSubmit)="roleCreate()">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="form-group col-md-6 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': (roleCreateForm.get('roleName').hasError('required') || roleCreateErrors.roleName) && roleCreateForm.get('roleName').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Name</label>
+                                <input type="text" class="form-control" formControlName="roleName" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (roleCreateForm.get('roleName').hasError('required') || roleCreateErrors.roleName) && roleCreateForm.get('roleName').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="roleCreateForm.get('roleName').hasError('required') && roleCreateForm.get('roleName').touched">
+                                    Name is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="roleCreateErrors.roleName">
+                                    {{ roleCreateErrors.roleName[0] }}
+                                </em>
+                            </div>
+
+                            <div class="form-group col-md-6 pull-right"
+                                 [ngClass]="{
+                                    'has-danger': (roleCreateForm.get('roleDescription').hasError('required') || roleCreateErrors.roleDescription) && roleCreateForm.get('roleDescription').touched
+                                }"
+                            >
+                                <label class="form-control-label">Description</label>
+                                <input type="text" class="form-control" formControlName="roleDescription"
+                                       autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (roleCreateForm.get('roleDescription').hasError('required') || roleCreateErrors.roleDescription) && roleCreateForm.get('roleDescription').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="roleCreateForm.get('roleDescription').hasError('required') && roleCreateForm.get('roleDescription').touched">
+                                    Description is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="roleCreateErrors.roleDescription">
+                                    {{ roleCreateErrors.roleDescription[0] }}
+                                </em>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-3" *ngFor="let permission of permissions">
+                                <div class="checkbox">
+                                    <label [for]="permission.name">
+                                        <input type="checkbox" [id]="permission.name"
+                                               (change)="changePermissions(permission.id)"
+                                        > {{ permission.displayName }}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-sm btn-primary"
+                                [disabled]="!roleCreateForm.valid || roleCreateForm.get('permissionIds').value.length < 1">
+                            <i
+                                    class="fa fa-check"></i> Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

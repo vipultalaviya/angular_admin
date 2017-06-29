@@ -1,0 +1,104 @@
+<div class="row">
+    <div class="col-md-12" *ngIf="viewDetail">
+        <div class="card">
+            <div [ngBusy]="updateBusy">
+                <div class="card-header">
+                    <button class="btn btn-warning pull-left" (click)="viewList()"><i class="fa fa-arrow-left"></i></button> &nbsp;&nbsp;
+                    <strong>Bus Route Detail</strong>
+                    <button class="btn btn-info pull-right" (click)="editValue()"><i class="fa fa-edit"></i></button>
+                </div>
+                <div class="card-block">
+                    <div class="row">
+                        <div class="form-group col-md-2 pull-left">
+                            <label class="form-control-label">Route No</label>
+                            <input type="text" class="form-control" autocomplete="off" readonly [value]="busRoute.number">
+                        </div>
+                        <div class="form-group col-md-2 pull-left">
+                            <label class="form-control-label">Min. Seats</label>
+                            <input type="text" class="form-control" autocomplete="off" readonly [value]="busRoute.seats">
+                        </div>
+                        <div class="form-group col-md-8 pull-left">
+                            <label class="form-control-label">Service Routes</label>
+                            <div>{{ busRoute.locations.join(' -> ') }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12" *ngIf="updateDetail">
+        <div class="card">
+            <div [ngBusy]="updateBusy">
+                <div class="card-header">
+                    <button class="btn btn-warning pull-left" (click)="viewList()"><i class="fa fa-arrow-left"></i></button> &nbsp;&nbsp;
+                    <strong>Bus Route Detail</strong>
+                    <button class="btn btn-danger pull-right" (click)="back()"><i class="fa fa-times"></i>
+                    </button>
+                </div>
+                <form [formGroup]="updateForm" (ngSubmit)="updateData()">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="form-group col-md-2 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('number').valid || updateErrors.number
+                                }"
+                            >
+                                <label class="form-control-label">Route No</label>
+                                <input type="number" class="form-control" formControlName="number" min="0"
+                                       autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('number').hasError('required')">
+                                    Number is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.number">
+                                    {{ updateErrors.number[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-2 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('min_seats').valid || updateErrors.min_seats
+                                }"
+                            >
+                                <label class="form-control-label">Min. Seats</label>
+                                <input type="number" class="form-control" min="0" formControlName="min_seats"
+                                       autocomplete="off" >
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('min_seats').hasError('required')">
+                                    Seat is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.min_seats">
+                                    {{ updateErrors.min_seats[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-8 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': updateErrors.routes
+                                }"
+                            >
+                                <label class="form-control-label">Service Routes</label>
+                                <input type="text" class="form-control" min="0" formControlName="routes"
+                                       autocomplete="off" placeholder="example: Kabuga – Murindi–Remera Taxi park – Sonatube – Rwandex – Statistique – CHUK – Bank of Kigali">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('routes').hasError('required')">
+                                    Routes is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.routes">
+                                    {{ updateErrors.routes[0] }}
+                                </em>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-sm btn-primary" [disabled]="!updateForm.valid"><i
+                                class="fa fa-check"></i> Submit
+                        </button>
+                        <button type="button" class="btn btn-sm btn-danger" (click)="resetUpdateForm()">
+                            <i class="fa fa-refresh"></i> Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

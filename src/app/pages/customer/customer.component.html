@@ -1,0 +1,43 @@
+<div class="row">
+    <div class="card col-md-12">
+        <div class="card-header">
+            <i class="fa fa-align-justify"></i> Customers
+            <div class="row pull-right">
+                <form [formGroup]="form" (ngSubmit)="onSubmit()">
+                    <input type="text" formControlName="search" placeholder="Search Keyword">
+                </form>
+            </div>
+        </div>
+        <div class="card-block row">
+            <table class="table table-bordered">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Balance (<i class="fa fa-rupee"></i>)</th>
+                    <th>Action</th>
+                    <th>Transaction</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let customer of customers; let i = index">
+                    <td>{{ i+1 }}</td>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.email }}</td>
+                    <td>{{ customer.mobile }}</td>
+                    <td>{{ customer.balance }}</td>
+                    <td><a class="btn btn-success" [routerLink]="['/customers/'+customer.id+'/view']"><i
+                            class="fa fa-eye"></i></a>
+                    </td>
+                    <td>
+                        <a class="btn btn-success" [routerLink]="['/customers/'+customer.id+'/transactions']"><i
+                                class="fa fa-eye"></i></a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

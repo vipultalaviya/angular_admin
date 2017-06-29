@@ -1,0 +1,73 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div [ngBusy]="updateRoleBusy">
+                <div class="card-header">
+                    <strong>Update Your Profile</strong>
+                </div>
+                <form [formGroup]="updateRoleForm" (ngSubmit)="updateRole()">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="form-group col-md-6 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateRoleForm.get('displayName').valid || updateRoleErrors.displayName
+                                }"
+                            >
+                                <label class="form-control-label">Role Name</label>
+                                <input type="text" class="form-control" formControlName="displayName"
+                                       autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateRoleForm.get('displayName').hasError('required')">
+                                    Name is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateRoleErrors.displayName">
+                                    {{ updateRoleErrors.displayName[0] }}
+                                </em>
+                            </div>
+
+                            <div class="form-group col-md-6 pull-right"
+                                 [ngClass]="{
+                                    'has-danger': !updateRoleForm.get('description').valid || updateRoleErrors.description
+                                }"
+                            >
+                                <label class="form-control-label">Description</label>
+                                <input type="text" class="form-control" formControlName="description"
+                                       autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateRoleForm.get('description').hasError('required')">
+                                    Name is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateRoleErrors.description">
+                                    {{ updateRoleErrors.description[0] }}
+                                </em>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-3" *ngFor="let permission of permissions">
+                                <div class="checkbox">
+                                    <label [for]="permission.name">
+                                        <input type="checkbox" [id]="permission.name"
+                                               [checked]="role.permissions.includes(permission.id)"
+                                               (change)="changePermissions(permission.id, event)"
+                                        > {{ permission.displayName }}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-sm btn-primary"
+                                [disabled]="!updateRoleForm.valid || updateRoleForm.get('permissionIds').value.length < 1">
+                            <i
+                                    class="fa fa-check"></i> Submit
+                        </button>
+                        <button type="button" class="btn btn-sm btn-danger" (click)="resetUpdateRoleForm()">
+                            <i class="fa fa-refresh"></i> Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

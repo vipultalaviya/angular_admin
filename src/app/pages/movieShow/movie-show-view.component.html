@@ -1,0 +1,128 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div [ngBusy]="updateBusy">
+                <div class="card-header">
+                    <button class="btn btn-warning pull-left" (click)="back()"><i class="fa fa-arrow-left"></i></button> &nbsp;&nbsp;
+                    <strong>Movie Show Update</strong>
+                </div>
+                <form [formGroup]="updateForm" (ngSubmit)="updateData()">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="form-group col-md-3"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('movieId').valid || updateErrors.movieId
+                                }"
+                            >
+                                <label class="form-control-label">Select Movie</label>
+                                <select formControlName="movieId" class="form-control">
+                                    <option value="">-- Select Movie--</option>
+                                    <option *ngFor="let movie of movies" [value]="movie.id">
+                                        {{movie.name}}
+                                    </option>
+                                </select>
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('movieId').hasError('required')">
+                                    Movie is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.movieId">
+                                    {{ updateErrors.movieId[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-3"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('price').valid || updateErrors.price
+                                }"
+                            >
+                                <label class="form-control-label">Price</label>
+                                <input type="number" min="0" class="form-control" formControlName="price"
+                                       autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('price').hasError('required')">
+                                    Price is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.price">
+                                    {{ updateErrors.price[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-3"
+                                 [ngClass]="{
+                            'has-danger': !updateForm.get('sdate').valid || updateErrors.sdate
+                            }"
+                            >
+                                <label class="form-control-label">Date</label>
+                                <input type="date" class="form-control" formControlName="sdate"
+                                       autocomplete="off" >
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('sdate').hasError('required')">
+                                    Date is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.sdate">
+                                    {{ updateErrors.sdate[0] }}
+                                </em>
+                            </div>
+
+                            <div class="form-group col-md-3"
+                                 [ngClass]="{
+                            'has-danger': !updateForm.get('stime').valid || updateErrors.stime
+                            }"
+                            >
+                                <label class="form-control-label">Time</label>
+                                <input type="time" class="form-control" formControlName="stime"
+                                       autocomplete="off" >
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('stime').hasError('required')">
+                                    Time is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.stime">
+                                    {{ updateErrors.stime[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-3"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('seats').valid || updateErrors.seats
+                                }"
+                            >
+                                <label class="form-control-label">Seats</label>
+                                <input type="text" class="form-control" formControlName="seats" autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('seats').hasError('required')">
+                                    Seats is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.seats">
+                                    {{ updateErrors.seats[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-3"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('dimension').valid || updateErrors.dimension
+                                }"
+                            >
+                                <label class="form-control-label">Select Movie</label>
+                                <select formControlName="dimension" class="form-control">
+                                    <option value="">-- Select Dimension--</option>
+                                    <option *ngFor="let dimension of dimensions" [value]="dimension.id">
+                                        {{dimension.name}}
+                                    </option>
+                                </select>
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('dimension').hasError('required')">
+                                    Dimension is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.dimension">
+                                    {{ updateErrors.dimension[0] }}
+                                </em>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-sm btn-primary" [disabled]="!updateForm.valid"><i
+                                class="fa fa-check"></i> Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

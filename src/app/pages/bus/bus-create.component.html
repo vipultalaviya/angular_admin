@@ -1,0 +1,64 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div [ngBusy]="createBusy">
+                <div class="card-header">
+                    <button class="btn btn-warning pull-left" (click)="viewList()"><i class="fa fa-arrow-left"></i></button> &nbsp;&nbsp;
+                    <strong>Create Bus </strong>
+                </div>
+                <form [formGroup]="createForm" (ngSubmit)="create()" method="post">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('number').hasError('required') || createErrors.number) && createForm.get('number').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Bus No</label>
+                                <input type="text" class="form-control" formControlName="number" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('number').hasError('required') || createErrors.number) && createForm.get('number').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('number').hasError('required') && createForm.get('number').touched">
+                                    Bus No is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.number">
+                                    {{ createErrors.number[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-1">&nbsp;</div>
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('busRouteId').hasError('required') || createErrors.busRouteId) && createForm.get('busRouteId').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Route  No</label>
+                                <select formControlName="busRouteId" class="form-control">
+                                    <option value="">-- Select Route No--</option>
+                                    <option *ngFor="let route of routes" [value]="route.id">
+                                        {{ route.number }}
+                                    </option>
+                                </select>
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('busRouteId').hasError('required') && createForm.get('busRouteId').touched">
+                                    Route No is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.busRouteId">
+                                    {{ createErrors.busRouteId[0] }}
+                                </em>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-sm btn-primary"
+                                [disabled]="!createForm.valid"><i
+                                class="fa fa-check"></i> Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

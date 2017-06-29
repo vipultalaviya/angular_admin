@@ -1,0 +1,123 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div [ngBusy]="updateAdminBusy">
+                <div class="card-header">
+                    <strong>Admin Detail</strong>
+                </div>
+                <form [formGroup]="updateAdminForm" (ngSubmit)="updateAdmin()">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="form-group col-md-6 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateAdminForm.get('firstName').valid || updateAdminErrors.firstName
+                                }"
+                            >
+                                <label class="form-control-label">First Name</label>
+                                <input type="text" class="form-control" formControlName="firstName"
+                                       autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateAdminForm.get('firstName').hasError('required')">
+                                    First Name is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateAdminErrors.firstName">
+                                    {{ updateAdminErrors.firstName[0] }}
+                                </em>
+                            </div>
+
+                            <div class="form-group col-md-6 pull-right"
+                                 [ngClass]="{
+                                    'has-danger': !updateAdminForm.get('lastName').valid || updateAdminErrors.lastName
+                                }"
+                            >
+                                <label class="form-control-label">Last Name</label>
+                                <input type="text" class="form-control" formControlName="lastName"
+                                       autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateAdminForm.get('lastName').hasError('required')">
+                                    Last Name is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateAdminErrors.lastName">
+                                    {{ updateAdminErrors.lastName[0] }}
+                                </em>
+                            </div>
+
+                            <div class="form-group col-md-6 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateAdminForm.get('email').valid || updateAdminForm.get('email').hasError('pattern') || updateAdminErrors.email
+                                }"
+                            >
+                                <label class="form-control-label">Email</label>
+                                <input type="text" class="form-control" formControlName="email"
+                                       autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateAdminForm.get('email').hasError('required')">
+                                    Email is required
+                                </em>
+                                <em class="form-control-feedback"
+                                    *ngIf="updateAdminForm.get('email').hasError('pattern')">
+                                    Invalid Email
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateAdminErrors.email">
+                                    {{ updateAdminErrors.email[0] }}
+                                </em>
+                            </div>
+
+                            <div class="form-group col-md-6 pull-right"
+                                 [ngClass]="{
+                                    'has-danger': !updateAdminForm.get('mobile').valid || updateAdminForm.get('mobile').hasError('pattern') || updateAdminErrors.mobile
+                                }"
+                            >
+                                <label class="form-control-label">Mobile</label>
+                                <input type="number" class="form-control" formControlName="mobile"
+                                       autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateAdminForm.get('mobile').hasError('required')">
+                                    Mobile is required
+                                </em>
+                                <em class="form-control-feedback"
+                                    *ngIf="updateAdminForm.get('mobile').hasError('pattern')">
+                                    Invalid Mobile Number
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateAdminErrors.mobile">
+                                    {{ updateAdminErrors.mobile[0] }}
+                                </em>
+                            </div>
+
+                            <div class="form-group col-md-6 pull-right"
+                                 [ngClass]="{
+                                    'has-danger': !updateAdminForm.get('roleId').valid || updateAdminErrors.roleId
+                                }"
+                            >
+                                <label class="form-control-label">Select Role</label>
+                                <select formControlName="roleId" class="form-control">
+                                    <option value="">-- Select Role--</option>
+                                    <option *ngFor="let role of roles" [value]="role.id">
+                                        {{role.displayName}}
+                                    </option>
+                                </select>
+                                <em class="form-control-feedback"
+                                    *ngIf="updateAdminForm.get('roleId').hasError('required') && updateAdminForm.get('roleId').touched">
+                                    Role is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateAdminErrors.roleId">
+                                    {{ updateAdminErrors.roleId[0] }}
+                                </em>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-sm btn-primary" [disabled]="!updateAdminForm.valid"><i
+                                class="fa fa-check"></i> Submit
+                        </button>
+                        <button type="button" class="btn btn-sm btn-danger" (click)="resetUpdateAdminForm()">
+                            <i class="fa fa-refresh"></i> Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

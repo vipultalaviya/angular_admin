@@ -1,0 +1,371 @@
+<div class="row">
+    <div class="col-md-12" *ngIf="viewDetail">
+        <div class="card">
+            <div [ngBusy]="updateBusy">
+                <div class="card-header">
+                    <button class="btn btn-warning pull-left" (click)="viewList()"><i class="fa fa-arrow-left"></i></button> &nbsp;&nbsp;
+                    <strong>Event Detail</strong>
+                    <button class="btn btn-info pull-right" (click)="editValue()"><i class="fa fa-edit"></i></button>
+                </div>
+                <div class="card-block">
+                    <div class="row">
+                        <div class="form-group col-md-4 pull-left">
+                            <label class="form-control-label">Name :</label>
+                            <input type="text" class="form-control" autocomplete="off" readonly [value]="event.name">
+                        </div>
+                        <div class="form-group col-md-4 pull-left">
+                            <label class="form-control-label">Organizer :</label>
+                            <input type="text" class="form-control" autocomplete="off" readonly [value]="event.organizer">
+                        </div>
+                        <div class="form-group col-md-4 pull-left">
+                            <label class="form-control-label">Mobile :</label>
+                            <input type="text" class="form-control" autocomplete="off" readonly [value]="event.mobile">
+                        </div>
+                        <div class="form-group col-md-4 pull-left">
+                            <label class="form-control-label">Price :</label>
+                            <input type="text" class="form-control" autocomplete="off" readonly [value]="event.price">
+                        </div>
+                        <div class="form-group col-md-4 pull-left">
+                            <label class="form-control-label">WebSite :</label>
+                            <input type="text" class="form-control" autocomplete="off" readonly [value]="event.webSite">
+                        </div>
+                        <div class="form-group col-md-4 pull-left">
+                            <label class="form-control-label">Start Time :</label>
+                            <input type="text" class="form-control" autocomplete="off" readonly [value]="event.startDate+' '+event.startTime">
+                        </div>
+                        <div class="form-group col-md-4 pull-left">
+                            <label class="form-control-label">End Time :</label>
+                            <input type="text" class="form-control" autocomplete="off" readonly [value]="event.endDate+ ' '+event.endTime">
+                        </div>
+                        <div class="form-group col-md-4 pull-left">
+                            <label class="form-control-label">Latitude :</label>
+                            <input type="text" class="form-control" autocomplete="off" readonly [value]="event.lat">
+                        </div>
+                        <div class="form-group col-md-4 pull-left">
+                            <label class="form-control-label">Longitude :</label>
+                            <input type="text" class="form-control" autocomplete="off" readonly [value]="event.lng">
+                        </div>
+                        <div class="form-group col-md-4 pull-left">
+                            <label class="form-control-label">Street :</label>
+                            <input type="text" class="form-control" autocomplete="off" readonly [value]="event.street">
+                        </div>
+                        <div class="form-group col-md-4 pull-left">
+                            <label class="form-control-label">City :</label>
+                            <input type="text" class="form-control" autocomplete="off" readonly [value]="event.city">
+                        </div>
+                        <div class="form-group col-md-4 pull-left">
+                            <label class="form-control-label">Venue :</label>
+                            <input type="text" class="form-control" autocomplete="off" readonly [value]="event.venue">
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label class="form-control-label">Description :</label>
+                            <textarea class="form-control" readonly>{{ event.description }}</textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="form-control-label">Image :</label>
+                            <div class="form-group">
+                                <img [src]="event.image" alt="" class="card-img" style="width: 40%;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12" *ngIf="updateDetail">
+        <div class="card">
+            <div [ngBusy]="updateBusy">
+                <div class="card-header">
+                    <button class="btn btn-warning pull-left" (click)="viewList()"><i class="fa fa-arrow-left"></i></button> &nbsp;&nbsp;
+                    <strong>Event Detail</strong>
+                    <button class="btn btn-danger pull-right" (click)="back()"><i class="fa fa-times"></i>
+                    </button>
+                </div>
+                <form [formGroup]="updateForm" (ngSubmit)="updateData()" enctype="multipart/form-data" method="post">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('categoryId').valid || updateErrors.categoryId
+                                }"
+                            >
+                                <label class="form-control-label">Select Category</label>
+                                <select formControlName="categoryId" class="form-control">
+                                    <option value="">-- Select Category--</option>
+                                    <option *ngFor="let category of categories" [value]="category.id">
+                                        {{ category.name }}
+                                    </option>
+                                </select>
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('categoryId').hasError('required')">
+                                    Category is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.categoryId">
+                                    {{ createErrors.categoryId[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('name').valid || updateErrors.name
+                                }"
+                            >
+                                <label class="form-control-label">Name :</label>
+                                <input type="text" class="form-control" formControlName="name"
+                                       autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('name').hasError('required')">
+                                    Name is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.name">
+                                    {{ updateErrors.name[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('organizer').valid || updateErrors.organizer
+                                }"
+                            >
+                                <label class="form-control-label">Organizer :</label>
+                                <input type="text" class="form-control" formControlName="organizer"
+                                       autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('organizer').hasError('required')">
+                                    Organizer is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.organizer">
+                                    {{ updateErrors.organizer[0] }}
+                                </em>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('mobile').valid || updateErrors.mobile
+                                }"
+                            >
+                                <label class="form-control-label">Mobile :</label>
+                                <input type="number" class="form-control" formControlName="mobile"
+                                       autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('mobile').hasError('required')">
+                                    Mobile is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.mobile">
+                                    {{ updateErrors.mobile[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('price').valid || updateErrors.price
+                                }"
+                            >
+                                <label class="form-control-label">Price :</label>
+                                <input type="number" class="form-control" formControlName="price" min="0"
+                                       autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('price').hasError('required')">
+                                    Price is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.price">
+                                    {{ updateErrors.price[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('webSite').valid || updateErrors.webSite
+                                }"
+                            >
+                                <label class="form-control-label">WebSite :</label>
+                                <input type="url" class="form-control" formControlName="webSite" autocomplete="off">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('webSite').hasError('required')">
+                                    WebSite is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.webSite">
+                                    {{ updateErrors.webSite[0] }}
+                                </em>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('startDate').valid || updateErrors.startDate
+                                }"
+                            >
+                                <label class="form-control-label">Start Date :</label>
+                                <input type="date" class="form-control" formControlName="startDate" autocomplete="off" min="{{ date | date: 'yyyy-MM-dd'}}">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('startDate').hasError('required')">
+                                    Start Date is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.startDate">
+                                    {{ updateErrors.startDate[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('startTime').valid || updateErrors.startTime
+                                }"
+                            >
+                                <label class="form-control-label">Start Time :</label>
+                                <input type="time" class="form-control" formControlName="startTime" autocomplete="off" >
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('startTime').hasError('required')">
+                                    Start Time is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.startTime">
+                                    {{ updateErrors.startTime[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('endDate').valid || updateErrors.endDate
+                                }"
+                            >
+                                <label class="form-control-label">End Date :</label>
+                                <input type="date" class="form-control" formControlName="endDate" autocomplete="off" min="{{ edDate | date:'yyyy-MM-dd'}}">
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('endDate').hasError('required')">
+                                    End Date is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.endDate">
+                                    {{ updateErrors.endDate[0] }}
+                                </em>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('endTime').valid || updateErrors.endTime
+                                }"
+                            >
+                                <label class="form-control-label">End Time :</label>
+                                <input type="time" class="form-control" formControlName="endTime" autocomplete="off" >
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('endTime').hasError('required')">
+                                    End Time is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.endTime">
+                                    {{ updateErrors.endTime[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('lat').valid || updateErrors.lat
+                                }"
+                            >
+                                <label class="form-control-label">Latitude :</label>
+                                <input type="text" class="form-control" formControlName="lat" autocomplete="off" >
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('lat').hasError('required')">
+                                    Latitude is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.lat">
+                                    {{ updateErrors.lat[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('lng').valid || updateErrors.lng
+                                }"
+                            >
+                                <label class="form-control-label">Longitude :</label>
+                                <input type="text" class="form-control" formControlName="lng" autocomplete="off" >
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('lng').hasError('required')">
+                                    Longitude is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.lng">
+                                    {{ updateErrors.lng[0] }}
+                                </em>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('city').valid || updateErrors.city
+                                }"
+                            >
+                                <label class="form-control-label">City :</label>
+                                <input type="text" class="form-control" formControlName="city" autocomplete="off" >
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('city').hasError('required')">
+                                    City is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.city">
+                                    {{ updateErrors.city[0] }}
+                                </em>
+                            </div>
+
+                            <div class="form-group col-md-4 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('street').valid || updateErrors.street
+                                }"
+                            >
+                                <label class="form-control-label">Street :</label>
+                                <input type="text" class="form-control" formControlName="street" autocomplete="off" >
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('street').hasError('required')">
+                                    Street is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.street">
+                                    {{ updateErrors.street[0] }}
+                                </em>
+                            </div>
+
+                            <div class="form-group col-md-4 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('venue').valid || updateErrors.venue
+                                }"
+                            >
+                                <label class="form-control-label">Venue :</label>
+                                <input type="text" class="form-control" formControlName="venue" autocomplete="off" >
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('venue').hasError('required')">
+                                    Venue is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.venue">
+                                    {{ updateErrors.venue[0] }}
+                                </em>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4">
+                                <label class="form-control-label">Image :</label>
+                                <input type="file" formControlName="image" accept=".jpg,.png,.jpeg,.gif"
+                                       (change)="fileEvent($event)">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-12 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': !updateForm.get('description').valid || updateErrors.description
+                                }"
+                            >
+                                <label class="form-control-label">Description :</label>
+                                <textarea class="form-control" formControlName="description">{{ event.description }}</textarea>
+                                <em class="form-control-feedback"
+                                    *ngIf="updateForm.get('description').hasError('required')">
+                                    Description is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="updateErrors.description">
+                                    {{ updateErrors.description[0] }}
+                                </em>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-sm btn-primary" [disabled]="!updateForm.valid"><i
+                                class="fa fa-check"></i> Submit
+                        </button>
+                        <button type="button" class="btn btn-sm btn-danger" (click)="resetUpdateForm()">
+                            <i class="fa fa-refresh"></i> Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

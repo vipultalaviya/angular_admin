@@ -1,0 +1,49 @@
+<div class="row">
+    <div class="card col-md-12">
+        <div class="card-header">
+            <i class="fa fa-align-justify"></i> Recharge Orders
+            <div class="row pull-right">
+                <div class="col-md-10">
+                    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+                        <input type="text" class="form-control" formControlName="search" placeholder="Search Keyword">
+                    </form>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-warning" (click)="resetData()">
+                        <i class="icon-refresh"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="card-block row" [ngBusy]="busy">
+            <table class="table table-bordered">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>OrderId</th>
+                    <th>Name</th>
+                    <th>Amount</th>
+                    <th>Number</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let order of orders | paginate : { id: 'server', itemsPerPage: itemsPerPage, currentPage: currentPage, totalItems: total }; let i = index; ">
+                    <td>{{ i+1 }}</td>
+                    <td>{{ order.orderId }}</td>
+                    <td>{{ order.name }}</td>
+                    <td>{{ order.amount }}</td>
+                    <td>{{ order.number }}</td>
+                    <td>
+                        <span *ngIf="order.status == 1" class="badge badge-warning"> Pending </span>
+                        <span *ngIf="order.status == 2" class="badge badge-success"> Success </span>
+                        <span *ngIf="order.status == 3" class="badge badge-danger"> Fail </span>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+            <pagination-controls (pageChange)="getOrders($event)" id="server"></pagination-controls>
+        </div>
+    </div>
+</div>

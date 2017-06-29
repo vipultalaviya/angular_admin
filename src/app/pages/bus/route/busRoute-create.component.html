@@ -1,0 +1,81 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div [ngBusy]="createBusy">
+                <div class="card-header">
+                    <button class="btn btn-warning pull-left" (click)="viewList()"><i class="fa fa-arrow-left"></i></button> &nbsp;&nbsp;
+                    <strong>Create Bus Routes </strong>
+                </div>
+                <form [formGroup]="createForm" (ngSubmit)="movieCreate()" method="post">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="form-group col-md-2"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('number').hasError('required') || movieCreateErrors.number) && createForm.get('number').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Number</label>
+                                <input type="number" class="form-control" formControlName="number" min="0" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('number').hasError('required') || movieCreateErrors.number) && createForm.get('number').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('number').hasError('required') && createForm.get('number').touched">
+                                    Number is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="movieCreateErrors.number">
+                                    {{ movieCreateErrors.number[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-2"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('min_seats').hasError('required') || movieCreateErrors.min_seats) && createForm.get('min_seats').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Seats</label>
+                                <input type="number" class="form-control" formControlName="min_seats" min="0" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('min_seats').hasError('required') || movieCreateErrors.min_seats) && createForm.get('min_seats').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('min_seats').hasError('required') && createForm.get('min_seats').touched">
+                                    Trailer is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="movieCreateErrors.min_seats">
+                                    {{ movieCreateErrors.min_seats[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-8"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('routes').hasError('required') || movieCreateErrors.routes) && createForm.get('routes').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Routes</label>
+                                <input type="text" class="form-control" formControlName="routes" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('routes').hasError('required') || movieCreateErrors.routes) && createForm.get('routes').touched
+                                   }" placeholder="example: Kabuga – Murindi–Remera Taxi park – Sonatube – Rwandex – Statistique – CHUK – Bank of Kigali" value=""
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('routes').hasError('required') && createForm.get('routes').touched">
+                                    Routes is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="movieCreateErrors.routes">
+                                    {{ movieCreateErrors.routes[0] }}
+                                </em>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-sm btn-primary"
+                                [disabled]="!createForm.valid"><i
+                                class="fa fa-check"></i> Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

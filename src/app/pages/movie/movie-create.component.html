@@ -1,0 +1,177 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div [ngBusy]="createBusy">
+                <div class="card-header">
+                    <button class="btn btn-warning pull-left" (click)="viewList()"><i class="fa fa-arrow-left"></i></button> &nbsp;&nbsp;
+                    <strong>Create Movie </strong>
+                </div>
+                <form [formGroup]="createForm" (ngSubmit)="movieCreate()" enctype="multipart/form-data" method="post">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('name').hasError('required') || movieCreateErrors.name) && createForm.get('name').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Name</label>
+                                <input type="text" class="form-control" formControlName="name" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('name').hasError('required') || movieCreateErrors.name) && createForm.get('name').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('name').hasError('required') && createForm.get('name').touched">
+                                    Name is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="movieCreateErrors.name">
+                                    {{ movieCreateErrors.name[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('trailer').hasError('required') || movieCreateErrors.trailer) && createForm.get('trailer').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Trailer</label>
+                                <input type="url" class="form-control" formControlName="trailer" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('trailer').hasError('required') || movieCreateErrors.trailer) && createForm.get('trailer').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('trailer').hasError('required') && createForm.get('trailer').touched">
+                                    Trailer is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="movieCreateErrors.trailer">
+                                    {{ movieCreateErrors.trailer[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('movieLanguageId').hasError('required') || movieCreateErrors.movieLanguageId) && createForm.get('movieLanguageId').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Select Movie Language</label>
+                                <select formControlName="movieLanguageId" class="form-control">
+                                    <option value="">-- Select Language--</option>
+                                    <option *ngFor="let movieLanguage of movieLanguages" [value]="movieLanguage.id">
+                                        {{movieLanguage.name}}
+                                    </option>
+                                </select>
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('movieLanguageId').hasError('required') && createForm.get('movieLanguageId').touched">
+                                    Movie Language is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="movieCreateErrors.movieLanguageId">
+                                    {{ movieCreateErrors.movieLanguageId[0] }}
+                                </em>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('release').hasError('required') || movieCreateErrors.release) && createForm.get('release').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Release</label>
+                                <input type="date" class="form-control" formControlName="release" autocomplete="off"
+                                       [min]="date | date:'yyyy-MM-dd'"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('release').hasError('required') || movieCreateErrors.release) && createForm.get('release').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('release').hasError('required') && createForm.get('release').touched">
+                                    Release is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="movieCreateErrors.release">
+                                    {{ movieCreateErrors.release[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('runtime').hasError('required') || movieCreateErrors.runtime) && createForm.get('runtime').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Runtime</label>
+                                <input type="time" class="form-control" formControlName="runtime" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('runtime').hasError('required') || movieCreateErrors.runtime) && createForm.get('runtime').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('runtime').hasError('required') && createForm.get('runtime').touched">
+                                    Runtime is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="movieCreateErrors.runtime">
+                                    {{ movieCreateErrors.runtime[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('cover').hasError('required') || movieCreateErrors.cover) && createForm.get('cover').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Cover</label>
+                                <input type="file" formControlName="cover" accept=".jpg,.png,.jpeg,.gif"
+                                       (change)="fileEvent($event)"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('cover').hasError('required') || movieCreateErrors.cover) && createForm.get('cover').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('cover').hasError('required') && createForm.get('cover').touched">
+                                    Cover is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="movieCreateErrors.cover">
+                                    {{ movieCreateErrors.cover[0] }}
+                                </em>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <h6 class="col-sm-12 text-left">Genres : </h6><br>
+                            <div class="form-group col-md-3" *ngFor="let movieGenre of movieGenres">
+                                <div class="checkbox">
+                                    <label [for]="movieGenre.name">
+                                        <input type="checkbox" [id]="movieGenre.name"
+                                               (change)="changePermissions(movieGenre.id)"
+                                        > {{ movieGenre.name }}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-12"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('summary').hasError('required') || movieCreateErrors.summary) && createForm.get('summary').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Summary</label>
+                                <textarea class="form-control" formControlName="summary"
+                                          [ngClass]="{
+                                        'form-control-danger': (createForm.get('summary').hasError('required') || movieCreateErrors.summary) && createForm.get('summary').touched
+                                    }"
+                                ></textarea>
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('summary').hasError('required') && createForm.get('summary').touched">
+                                    Summary is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="movieCreateErrors.summary">
+                                    {{ movieCreateErrors.summary[0] }}
+                                </em>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-sm btn-primary"
+                                [disabled]="!createForm.valid || createForm.get('movieGenreIds').value.length < 1"><i
+                                class="fa fa-check"></i> Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

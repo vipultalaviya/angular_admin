@@ -1,0 +1,43 @@
+<div class="row">
+    <div class="card col-md-12">
+        <div class="card-header">
+            <i class="fa fa-align-justify"></i> Buses
+            <div class="row pull-right">
+                <div class="col-md-10">
+                    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+                        <input type="text" class="form-control" formControlName="search" placeholder="Search Keyword">
+                    </form>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-warning" (click)="resetData()">
+                        <i class="icon-refresh"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="card-block row" [ngBusy]="busy">
+            <table class="table table-bordered">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Bus No</th>
+                    <th>Route No</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let bus of buses | paginate : { id: 'server', itemsPerPage: itemsPerPage, currentPage: currentPage, totalItems: total }; let i = index; ">
+                    <td>{{ i+1 }}</td>
+                    <td>{{ bus.busNo }}</td>
+                    <td>{{ bus.routeNo }}</td>
+                    <td>
+                        <a class="btn btn-success" [routerLink]="['/buses/'+ bus.id +'/view']"><i
+                                class="fa fa-edit"></i></a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <pagination-controls (pageChange)="getBuses($event)" id="server"></pagination-controls>
+        </div>
+    </div>
+</div>

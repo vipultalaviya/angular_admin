@@ -1,0 +1,43 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div [ngBusy]="createBusy">
+                <div class="card-header">
+                    <button class="btn btn-warning pull-left" (click)="viewList()"><i class="fa fa-arrow-left"></i></button> &nbsp;&nbsp;
+                    <strong>Create Event Category </strong>
+                </div>
+                <form [formGroup]="createForm" (ngSubmit)="create()" method="post">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('name').hasError('required') || createErrors.name) && createForm.get('name').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Name :</label>
+                                <input type="text" class="form-control" formControlName="name" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('name').hasError('required') || createErrors.name) && createForm.get('name').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('name').hasError('required') && createForm.get('name').touched">
+                                    Name is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.name">
+                                    {{ createErrors.name[0] }}
+                                </em>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-sm btn-primary"
+                                [disabled]="!createForm.valid"><i
+                                class="fa fa-check"></i> Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

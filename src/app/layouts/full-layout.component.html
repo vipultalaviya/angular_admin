@@ -1,0 +1,212 @@
+<header class="app-header navbar">
+    <button class="navbar-toggler mobile-sidebar-toggler hidden-lg-up" type="button">&#9776;</button>
+    <a class="navbar-brand" href="#"></a>
+
+    <ul class="nav navbar-nav hidden-md-down">
+        <li class="nav-item">
+            <a class="nav-link navbar-toggler sidebar-toggler" href="#">&#9776;</a>
+        </li>
+    </ul>
+    <ul class="nav navbar-nav ml-auto">
+        <li class="nav-item dropdown" dropdown (onToggle)="toggled($event)">
+            <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true"
+               aria-expanded="false" dropdownToggle>
+                <img src="assets/img/avatars/6.jpg" class="img-avatar" alt="admin@bootstrapmaster.com">
+                <span class="hidden-md-down">{{ user.name }}</span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" *dropdownMenu aria-labelledby="simple-dropdown">
+                <div class="dropdown-header text-center">
+                    <strong>Settings</strong>
+                </div>
+
+                <a class="dropdown-item" [routerLink]="['/profile']"><i class="fa fa-user"></i> Profile</a>
+                <a class="dropdown-item" href="#" (click)="logout()"><i class="fa fa-lock"></i> Logout</a>
+            </div>
+        </li>
+    </ul>
+
+</header>
+
+<div class="app-body">
+    <div class="sidebar">
+        <nav class="sidebar-nav">
+            <ul class="nav">
+                <li class="nav-item nav-dropdown" routerLinkActive="open"
+                    *ngIf="userService.hasRole('admin') || userService.hasPermission('read.role') || userService.hasPermission('create.role') || userService.hasPermission('update.role')">
+                    <a class="nav-link nav-dropdown-toggle" href="#"><i class="icon-book-open"></i> Roles</a>
+                    <ul class="nav-dropdown-items">
+                        <li class="nav-item">
+                            <a class="nav-link" routerLinkActive="active" [routerLink]="['/roles']"><i
+                                    class="icon-eye"></i> View</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" routerLinkActive="active" [routerLink]="['/roles/create']"><i
+                                    class="icon-plus"></i> Create</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="divider"></li>
+                <li class="nav-item nav-dropdown" routerLinkActive="open"
+                    *ngIf="userService.hasRole('admin') || userService.hasPermission('read.admins') || userService.hasPermission('create.admins') || userService.hasPermission('update.admins')">
+                    <a class="nav-link nav-dropdown-toggle" href="#"><i class="icon-book-open"></i> Admin</a>
+                    <ul class="nav-dropdown-items">
+                        <li class="nav-item">
+                            <a class="nav-link" routerLinkActive="active" [routerLink]="['/admins']"><i
+                                    class="icon-eye"></i> View</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" routerLinkActive="active" [routerLink]="['/admins/create']"><i
+                                    class="icon-plus"></i> Create</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="divider"></li>
+                <li class="nav-item nav-dropdown" routerLinkActive="open"
+                    *ngIf="userService.hasRole('admin') || userService.hasPermission('read.customers') ">
+                    <a class="nav-link nav-dropdown-toggle" href="#"><i class="icon-user"></i> Customer</a>
+                    <ul class="nav-dropdown-items">
+                        <li class="nav-item">
+                            <a class="nav-link" routerLinkActive="active" [routerLink]="['/customers']"><i
+                                    class="icon-eye"></i> View</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="divider"></li>
+
+                <li class="nav-item nav-dropdown" routerLinkActive="open"
+                    *ngIf="userService.hasRole('admin') || userService.hasPermission('read.customers') ">
+                    <a class="nav-link nav-dropdown-toggle" href="#"><i class="icon-film"></i> Movie </a>
+
+                    <ul class="nav-dropdown-items">
+                        <li class="nav-item">
+                            <a class="nav-link" routerLinkActive="active" [routerLink]="['/movies']"><i
+                                    class="icon-eye"></i> View</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" routerLinkActive="active" [routerLink]="['/movies/create']"><i
+                                    class="icon-plus"></i> Create</a>
+                        </li>
+                    </ul>
+                    <ul class="nav-dropdown-items">
+                        <li class="nav-item nav-dropdown" routerLinkActive="open"
+                            *ngIf="userService.hasRole('admin') || userService.hasPermission('read.customers') ">
+                            <a class="nav-link nav-dropdown-toggle" href="#"><i class="icon-film"></i> Genres</a>
+                            <ul class="nav-dropdown-items">
+                                <li class="nav-item">
+                                    <a class="nav-link" routerLinkActive="active" [routerLink]="['/moviegenres']"><i
+                                            class="icon-eye"></i> View</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <ul class="nav-dropdown-items">
+                        <li class="nav-item nav-dropdown" routerLinkActive="open"
+                            *ngIf="userService.hasRole('admin') || userService.hasPermission('read.customers') ">
+                            <a class="nav-link nav-dropdown-toggle" href="#"><i class="icon-film"></i> Language</a>
+                            <ul class="nav-dropdown-items">
+                                <li class="nav-item">
+                                    <a class="nav-link" routerLinkActive="active" [routerLink]="['/movielanguages']"><i
+                                            class="icon-eye"></i> View</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="divider"></li>
+
+                <li class="nav-item nav-dropdown" routerLinkActive="open"
+                    *ngIf="userService.hasRole('admin') || userService.hasPermission('read.customers') ">
+                    <a class="nav-link nav-dropdown-toggle" href="#"><i class="fa fa-bus"></i> Bus </a>
+
+                    <ul class="nav-dropdown-items">
+                        <li class="nav-item">
+                            <a class="nav-link" routerLinkActive="active" [routerLink]="['/buses']"><i
+                                    class="icon-eye"></i> View</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" routerLinkActive="active" [routerLink]="['/buses/create']"><i
+                                    class="icon-plus"></i> Create</a>
+                        </li>
+                    </ul>
+                    <ul class="nav-dropdown-items">
+                        <li class="nav-item nav-dropdown" routerLinkActive="open"
+                            *ngIf="userService.hasRole('admin') || userService.hasPermission('read.customers') ">
+                            <a class="nav-link nav-dropdown-toggle" href="#"><i class="fa fa-location-arrow"></i> Route</a>
+                            <ul class="nav-dropdown-items">
+                                <li class="nav-item">
+                                    <a class="nav-link" routerLinkActive="active" [routerLink]="['/busRoutes']"><i
+                                            class="icon-eye"></i> View</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" routerLinkActive="active" [routerLink]="['/busRoutes/create']"><i
+                                            class="icon-plus"></i> Create</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="divider"></li>
+
+                <li class="nav-item nav-dropdown" routerLinkActive="open"
+                    *ngIf="userService.hasRole('admin') || userService.hasPermission('read.customers') ">
+                    <a class="nav-link nav-dropdown-toggle" href="#"><i class="fa fa-calendar-o"></i> Event </a>
+
+                    <ul class="nav-dropdown-items">
+                        <li class="nav-item">
+                            <a class="nav-link" routerLinkActive="active" [routerLink]="['/eventCategories']"><i
+                                    class="icon-eye"></i> Category View</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" routerLinkActive="active" [routerLink]="['/events']"><i
+                                    class="icon-eye"></i> View</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="divider"></li>
+
+                <li class="nav-item nav-dropdown" routerLinkActive="open"
+                    *ngIf="userService.hasRole('admin') || userService.hasPermission('read.customers') ">
+                    <a class="nav-link nav-dropdown-toggle" href="#"><i class="icon-list"></i> Orders</a>
+                    <ul class="nav-dropdown-items">
+                        <li class="nav-item">
+                            <a class="nav-link" routerLinkActive="active" [routerLink]="['/recharge/orders']"><i
+                                    class="fa fa-mobile"></i> Recharge</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" routerLinkActive="active" [routerLink]="['/electricity/orders']"><i
+                                    class="icon-eye"></i> Electricity</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main content -->
+    <main class="main">
+
+        <!-- Breadcrumb -->
+        <ol class="breadcrumb">
+            <breadcrumbs></breadcrumbs>
+        </ol>
+
+        <div class="container-fluid">
+            <router-outlet></router-outlet>
+        </div>
+        <!-- /.conainer-fluid -->
+    </main>
+</div>
+
+<footer class="app-footer">
+    <a href="https://genesisui.com">Prime</a> &copy; 2017 creativeLabs.
+    <span class="float-right">
+        Powered by <a href="https://genesisui.com">GenesisUI</a>
+    </span>
+</footer>
+
+<toaster-container></toaster-container>

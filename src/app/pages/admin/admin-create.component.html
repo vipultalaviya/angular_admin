@@ -1,0 +1,154 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div [ngBusy]="adminCreateBusy">
+                <div class="card-header">
+                    <strong>Create Admin</strong>
+                </div>
+                <form [formGroup]="adminCreateForm" (ngSubmit)="adminCreate()">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="form-group col-md-6 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': (adminCreateForm.get('firstName').hasError('required') || adminCreateErrors.firstName) && adminCreateForm.get('firstName').touched
+                                 }"
+                            >
+                                <label class="form-control-label">First Name</label>
+                                <input type="text" class="form-control" formControlName="firstName" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (adminCreateForm.get('firstName').hasError('required') || adminCreateErrors.firstName) && adminCreateForm.get('firstName').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="adminCreateForm.get('firstName').hasError('required') && adminCreateForm.get('firstName').touched">
+                                    First Name is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="adminCreateErrors.firstName">
+                                    {{ adminCreateErrors.firstName[0] }}
+                                </em>
+                            </div>
+
+                            <div class="form-group col-md-6 pull-right"
+                                 [ngClass]="{
+                                    'has-danger': (adminCreateForm.get('lastName').hasError('required') || adminCreateErrors.lastName) && adminCreateForm.get('lastName').touched
+                                }"
+                            >
+                                <label class="form-control-label">Last Name</label>
+                                <input type="text" class="form-control" formControlName="lastName"
+                                       autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (adminCreateForm.get('lastName').hasError('required') || adminCreateErrors.lastName) && adminCreateForm.get('lastName').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="adminCreateForm.get('lastName').hasError('required') && adminCreateForm.get('lastName').touched">
+                                    Last Name is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="adminCreateErrors.lastName">
+                                    {{ adminCreateErrors.lastName[0] }}
+                                </em>
+                            </div>
+
+                            <div class="form-group col-md-6 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': (adminCreateForm.get('email').hasError('required') || adminCreateErrors.email || adminCreateForm.get('email').hasError('pattern')) && adminCreateForm.get('email').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Email</label>
+                                <input type="text" class="form-control" formControlName="email" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (adminCreateForm.get('email').hasError('required') || adminCreateErrors.email || adminCreateForm.get('email').hasError('pattern')) && adminCreateForm.get('email').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="adminCreateForm.get('email').hasError('required') && adminCreateForm.get('email').touched">
+                                    Email Name is required
+                                </em>
+                                <em class="form-control-feedback"
+                                    *ngIf="adminCreateForm.get('email').hasError('pattern')">
+                                    Invalid Email
+                                </em>
+                                <em class="form-control-feedback" *ngIf="adminCreateErrors.email">
+                                    {{ adminCreateErrors.email[0] }}
+                                </em>
+                            </div>
+
+                            <div class="form-group col-md-6 pull-right"
+                                 [ngClass]="{
+                                    'has-danger': (adminCreateForm.get('mobile').hasError('required') || adminCreateErrors.mobile || adminCreateForm.get('mobile').hasError('pattern')) && adminCreateForm.get('mobile').touched
+                                }"
+                            >
+                                <label class="form-control-label">Mobile</label>
+                                <input type="number" class="form-control" formControlName="mobile"
+                                       autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (adminCreateForm.get('mobile').hasError('required') || adminCreateErrors.mobile) && adminCreateForm.get('mobile').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="adminCreateForm.get('mobile').hasError('required') && adminCreateForm.get('mobile').touched">
+                                    Mobile is required
+                                </em>
+                                <em class="form-control-feedback"
+                                    *ngIf="adminCreateForm.get('mobile').hasError('pattern') && adminCreateForm.get('mobile').touched">
+                                    Invalid Mobile Number
+                                </em>
+                                <em class="form-control-feedback" *ngIf="adminCreateErrors.mobile">
+                                    {{ adminCreateErrors.mobile[0] }}
+                                </em>
+                            </div>
+
+                            <div class="form-group col-md-6 pull-left"
+                                 [ngClass]="{
+                                    'has-danger': (adminCreateForm.get('roleId').hasError('required') || adminCreateErrors.roleId) && adminCreateForm.get('roleId').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Select Role</label>
+                                <select formControlName="roleId" class="form-control">
+                                    <option value="">-- Select Role--</option>
+                                    <option *ngFor="let role of roles" [value]="role.id">
+                                        {{role.displayName}}
+                                    </option>
+                                </select>
+                                <em class="form-control-feedback"
+                                    *ngIf="adminCreateForm.get('roleId').hasError('required') && adminCreateForm.get('roleId').touched">
+                                    Role is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="adminCreateErrors.roleId">
+                                    {{ adminCreateErrors.roleId[0] }}
+                                </em>
+                            </div>
+
+                            <div class="form-group col-md-6 pull-right"
+                                 [ngClass]="{
+                                    'has-danger': (adminCreateForm.get('password').hasError('required') || adminCreateErrors.password) && adminCreateForm.get('password').touched
+                                }"
+                            >
+                                <label class="form-control-label">Password</label>
+                                <input type="password" class="form-control" formControlName="password"
+                                       autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (adminCreateForm.get('password').hasError('required') || adminCreateErrors.password) && adminCreateForm.get('password').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="adminCreateForm.get('password').hasError('required') && adminCreateForm.get('password').touched">
+                                    Mobile is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="adminCreateErrors.password">
+                                    {{ adminCreateErrors.password[0] }}
+                                </em>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-sm btn-primary" [disabled]="!adminCreateForm.valid"><i
+                                class="fa fa-check"></i> Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

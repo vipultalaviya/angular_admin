@@ -1,0 +1,366 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div [ngBusy]="createBusy">
+                <div class="card-header">
+                    <button class="btn btn-warning pull-left" (click)="viewList()"><i class="fa fa-arrow-left"></i>
+                    </button>&nbsp;
+                    <strong>Create Event </strong>
+                </div>
+                <form [formGroup]="createForm" (ngSubmit)="create()" enctype="multipart/form-data" method="post">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('categoryId').hasError('required') || createErrors.categoryId) && createForm.get('categoryId').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Select Category</label>
+                                <select formControlName="categoryId" class="form-control">
+                                    <option value="">-- Select Category--</option>
+                                    <option *ngFor="let category of categories" [value]="category.id">
+                                        {{ category.name }}
+                                    </option>
+                                </select>
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('categoryId').hasError('required') && createForm.get('categoryId').touched">
+                                    Category is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.categoryId">
+                                    {{ createErrors.categoryId[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('name').hasError('required') || createErrors.name) && createForm.get('name').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Name :</label>
+                                <input type="text" class="form-control" formControlName="name" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('name').hasError('required') || createErrors.name) && createForm.get('name').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('name').hasError('required') && createForm.get('name').touched">
+                                    Name is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.name">
+                                    {{ createErrors.name[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('organizer').hasError('required') || createErrors.organizer) && createForm.get('organizer').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Organizer :</label>
+                                <input type="text" class="form-control" formControlName="organizer" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('organizer').hasError('required') || createErrors.organizer) && createForm.get('organizer').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('organizer').hasError('required') && createForm.get('organizer').touched">
+                                    Organizer is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.organizer">
+                                    {{ createErrors.organizer[0] }}
+                                </em>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('mobile').hasError('required') || createErrors.mobile) && createForm.get('mobile').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Mobile :</label>
+                                <input type="number" class="form-control" formControlName="mobile" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('mobile').hasError('required') || createErrors.mobile) && createForm.get('mobile').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('mobile').hasError('required') && createForm.get('mobile').touched">
+                                    Mobile is required
+                                </em>
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('mobile').hasError('pattern')">
+                                    Invalid Mobile No
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.mobile">
+                                    {{ createErrors.mobile[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('webSite').hasError('required') || createErrors.webSite) && createForm.get('webSite').touched
+                                 }"
+                            >
+                                <label class="form-control-label">WebSite :</label>
+                                <input type="url" class="form-control" formControlName="webSite" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('webSite').hasError('required') || createErrors.webSite) && createForm.get('webSite').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('webSite').hasError('required') && createForm.get('webSite').touched">
+                                    WebSite is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.webSite">
+                                    {{ createErrors.webSite[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('price').hasError('required') || createErrors.price) && createForm.get('price').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Price :</label>
+                                <input type="number" class="form-control" formControlName="price" autocomplete="off"
+                                       min="0"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('price').hasError('required') || createErrors.price) && createForm.get('price').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('price').hasError('required') && createForm.get('price').touched">
+                                    Price is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.price">
+                                    {{ createErrors.price[0] }}
+                                </em>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('startDate').hasError('required') || createErrors.startDate) && createForm.get('startDate').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Start Date :</label><br>
+                                <input type="date" class="form-control" formControlName="startDate" autocomplete="off" min="{{ date | date: 'yyyy-MM-dd'}}">
+                                <br>
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('startDate').hasError('required') && createForm.get('startDate').touched">
+                                    Start Date is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.startDate">
+                                    {{ createErrors.startDate[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('startTime').hasError('required') || createErrors.startTime) && createForm.get('startTime').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Start Time :</label>
+                                <input type="time" class="form-control" formControlName="startTime" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('startTime').hasError('required') || createErrors.startTime) && createForm.get('startTime').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('startTime').hasError('required') && createForm.get('startTime').touched">
+                                    Start Time is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.startTime">
+                                    {{ createErrors.startTime[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('endDate').hasError('required') || createErrors.endDate) && createForm.get('endDate').touched
+                                 }"
+                            >
+                                <label class="form-control-label">End Date :</label><br>
+                                <input type="date" class="form-control" formControlName="endDate" autocomplete="off" min="{{ edDate | date:'yyyy-MM-dd' }}">
+                                <br>
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('endDate').hasError('required') && createForm.get('endDate').touched">
+                                    End Date is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.endDate">
+                                    {{ createErrors.endDate[0] }}
+                                </em>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('endTime').hasError('required') || createErrors.endTime) && createForm.get('endTime').touched
+                                 }"
+                            >
+                                <label class="form-control-label">End Time :</label>
+                                <input type="time" class="form-control" formControlName="endTime" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('endTime').hasError('required') || createErrors.endTime) && createForm.get('endTime').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('endTime').hasError('required') && createForm.get('endTime').touched">
+                                    End Time is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.endTime">
+                                    {{ createErrors.endTime[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('lat').hasError('required') || createErrors.lat) && createForm.get('lat').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Latitude :</label>
+                                <input type="text" class="form-control" formControlName="lat" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('lat').hasError('required') || createErrors.lat) && createForm.get('lat').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('lat').hasError('required') && createForm.get('lat').touched">
+                                    Latitude is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.lat">
+                                    {{ createErrors.lat[0] }}
+                                </em>
+                            </div>
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('lng').hasError('required') || createErrors.lng) && createForm.get('lng').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Longitude :</label>
+                                <input type="text" class="form-control" formControlName="lng" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('lng').hasError('required') || createErrors.lng) && createForm.get('lng').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('lng').hasError('required') && createForm.get('lng').touched">
+                                    Longitude is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.lng">
+                                    {{ createErrors.lng[0] }}
+                                </em>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('city').hasError('required') || createErrors.city) && createForm.get('city').touched
+                                 }"
+                            >
+                                <label class="form-control-label">City :</label>
+                                <input type="text" class="form-control" formControlName="city" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('city').hasError('required') || createErrors.city) && createForm.get('city').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('city').hasError('required') && createForm.get('city').touched">
+                                    City is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.city">
+                                    {{ createErrors.city[0] }}
+                                </em>
+                            </div>
+
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('street').hasError('required') || createErrors.street) && createForm.get('street').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Street :</label>
+                                <input type="text" class="form-control" formControlName="street" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('street').hasError('required') || createErrors.street) && createForm.get('street').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('street').hasError('required') && createForm.get('street').touched">
+                                    Street is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.street">
+                                    {{ createErrors.street[0] }}
+                                </em>
+                            </div>
+
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('venue').hasError('required') || createErrors.venue) && createForm.get('venue').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Venue :</label>
+                                <input type="text" class="form-control" formControlName="venue" autocomplete="off"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('venue').hasError('required') || createErrors.venue) && createForm.get('venue').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('venue').hasError('required') && createForm.get('venue').touched">
+                                    Venue is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.venue">
+                                    {{ createErrors.venue[0] }}
+                                </em>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="form-group col-md-4"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('image').hasError('required') || createErrors.image) && createForm.get('image').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Image</label>
+                                <input type="file" formControlName="image" accept=".jpg,.png,.jpeg,.gif"
+                                       (change)="fileEvent($event)"
+                                       [ngClass]="{
+                                        'form-control-danger': (createForm.get('image').hasError('required') || createErrors.image) && createForm.get('image').touched
+                                   }"
+                                >
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('image').hasError('required') && createForm.get('image').touched">
+                                    Image is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.image">
+                                    {{ createErrors.image[0] }}
+                                </em>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="form-group col-md-12"
+                                 [ngClass]="{
+                                    'has-danger': (createForm.get('description').hasError('required') || createErrors.description) && createForm.get('description').touched
+                                 }"
+                            >
+                                <label class="form-control-label">Description :</label>
+                                <textarea class="form-control" formControlName="description"  [ngClass]="{
+                                        'form-control-danger': (createForm.get('description').hasError('required') || createErrors.description) && createForm.get('description').touched
+                                   }"></textarea>
+                                <em class="form-control-feedback"
+                                    *ngIf="createForm.get('description').hasError('required') && createForm.get('description').touched">
+                                    Description is required
+                                </em>
+                                <em class="form-control-feedback" *ngIf="createErrors.description">
+                                    {{ createErrors.description[0] }}
+                                </em>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-sm btn-primary"
+                                [disabled]="!createForm.valid"><i
+                                class="fa fa-check"></i> Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
